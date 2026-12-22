@@ -4,6 +4,8 @@ import dev.aurorahud.meteor.ActiveModulesMeteorHud;
 import dev.aurorahud.modules.CosmeticSwapper;
 import dev.aurorahud.modules.CosmeticPreview;
 import dev.aurorahud.modules.OutfitPresets;
+import dev.aurorahud.modules.CosmeticCarousel;
+import dev.aurorahud.modules.CosmeticFavorites;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.hud.Hud;
 import meteordevelopment.meteorclient.systems.hud.HudGroup;
@@ -28,6 +30,8 @@ public final class AuroraAddon extends MeteorAddon {
         Modules.get().add(new CosmeticSwapper());
         Modules.get().add(new CosmeticPreview());
         Modules.get().add(new OutfitPresets());
+        Modules.get().add(new CosmeticCarousel());
+        Modules.get().add(new CosmeticFavorites());
         if (FabricLoader.getInstance().isModLoaded("oneconfig")) {
             try {
                 dev.aurorahud.oneconfig.OneConfigBridge.register();
