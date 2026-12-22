@@ -2,6 +2,8 @@ package dev.aurorahud;
 
 import dev.aurorahud.meteor.ActiveModulesMeteorHud;
 import dev.aurorahud.modules.CosmeticSwapper;
+import dev.aurorahud.modules.CosmeticPreview;
+import dev.aurorahud.modules.OutfitPresets;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.hud.Hud;
 import meteordevelopment.meteorclient.systems.hud.HudGroup;
@@ -13,7 +15,7 @@ import org.slf4j.LoggerFactory;
 
 public final class AuroraAddon extends MeteorAddon {
     public static final HudGroup HUD_GROUP = new HudGroup("Meteor OneClient HUD");
-    public static final Category ONECLIENT = new Category("OneClient");
+    public static final Category ONECLIENT = new Category("OneClient Cosmetics");
     private static final Logger LOG = LoggerFactory.getLogger("Meteor OneClient HUD");
 
     @Override
@@ -24,6 +26,8 @@ public final class AuroraAddon extends MeteorAddon {
     @Override
     public void onInitialize() {
         Modules.get().add(new CosmeticSwapper());
+        Modules.get().add(new CosmeticPreview());
+        Modules.get().add(new OutfitPresets());
         if (FabricLoader.getInstance().isModLoaded("oneconfig")) {
             try {
                 dev.aurorahud.oneconfig.OneConfigBridge.register();
