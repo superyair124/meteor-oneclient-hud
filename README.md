@@ -10,10 +10,13 @@ In the OneConfig HUD editor, add **Meteor Active Modules** from the HUD library.
 
 ## Cosmetic Swapper
 
-With PolyPlus installed and your wardrobe loaded, open Meteor's **OneClient** category and enable **Cosmetic Swapper**. Set **Interval Ms** to control the delay between changes. The default is 10,000 ms and the minimum is 5,000 ms.
+With PolyPlus 2.6.2 installed and your wardrobe loaded, open Meteor's **OneClient** category and enable **Cosmetic Swapper**.
 
-The swapper randomly equips one owned cosmetic at a time. It waits for PolyPlus to finish each change before scheduling the next. Changes remain equipped when the module is disabled. PolyPlus 2.6.2 is the integration target. Other versions may require an update.
+- **Interval Ms** controls the delay after each outfit update completes. The default is 10,000 ms. At 0 ms, the next batch starts as soon as the previous batch finishes.
+- Open the module settings and uncheck any owned cosmetics you want to exclude. Use **Refresh wardrobe** if the list has not loaded yet.
+- Each batch randomizes available cosmetic slots together. Excluded cosmetics currently worn are removed or replaced on the next batch.
 
+PolyPlus must confirm changes before another batch starts. Failed batches retry with a cooldown. Changes remain equipped when the module is disabled.
 ## Build
 
 Run `gradlew.bat build` on Windows or `./gradlew build` on macOS/Linux with JDK 25. The JAR appears in `build/libs`.
