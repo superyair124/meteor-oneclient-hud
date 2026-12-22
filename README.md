@@ -1,4 +1,4 @@
-# Meteor OneClient HUD
+# OneClient x Meteor
 
 A Minecraft 26.3 Meteor addon for OneConfig HUDs and OneClient cosmetics.
 
@@ -6,7 +6,7 @@ A Minecraft 26.3 Meteor addon for OneConfig HUDs and OneClient cosmetics.
 
 Install Java 25, Fabric, Meteor Client 26.3 and OneConfig with its dependencies. Place the addon JAR in your instance's mods folder.
 
-In the OneConfig HUD editor, add **Meteor Active Modules** from the HUD library. The list updates automatically and sorts alphabetically.
+In the OneConfig HUD editor, add **OneClient x Meteor Active Modules** from the HUD library. The list updates automatically and sorts alphabetically.
 
 ## OneClient Cosmetics
 
@@ -16,7 +16,7 @@ Open the **OneClient Cosmetics** category in Meteor. PolyPlus 2.6.2 and a loaded
 - **Cosmetic Preview** cycles owned cosmetics locally, using the swapper's exclusions. At 0 ms it updates once per game tick. Other players will not see these temporary previews. Disable it to restore the local wardrobe view. Close other wardrobe previews first.
 Disable the swapper before previewing. Online updates can take time to confirm and retry with a cooldown after errors.
 
-## Meteor Integration
+## OneClient x Meteor
 
 These modules work without PolyPlus.
 

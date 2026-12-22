@@ -3,8 +3,8 @@ plugins {
 }
 
 group = "dev.aurorahud"
-version = "1.11.0"
-base { archivesName = "meteor-oneclient-hud" }
+version = "1.12.0"
+base { archivesName = "oneclient-x-meteor" }
 
 repositories {
     mavenCentral()
