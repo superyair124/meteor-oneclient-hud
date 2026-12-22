@@ -16,14 +16,12 @@ import org.slf4j.LoggerFactory;
 
 public final class AuroraAddon extends MeteorAddon {
     public static final HudGroup HUD_GROUP = new HudGroup("OneClient x Meteor");
-    public static final Category ONECLIENT = new Category("OneClient Cosmetics");
-    public static final Category INTEGRATION = new Category("OneClient x Meteor");
+    public static final Category CATEGORY = new Category("OneClient x Meteor");
     private static final Logger LOG = LoggerFactory.getLogger("OneClient x Meteor");
 
     @Override
     public void onRegisterCategories() {
-        Modules.registerCategory(ONECLIENT);
-        Modules.registerCategory(INTEGRATION);
+        Modules.registerCategory(CATEGORY);
     }
 
     @Override
