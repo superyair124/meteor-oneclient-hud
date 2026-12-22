@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "id":  "aurora-hud",
+    "id":  "oneclient-x-meteor",
     "version":  "${version}",
     "name":  "OneClient x Meteor",
     "authors":  [
