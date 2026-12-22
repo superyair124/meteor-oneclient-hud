@@ -14,7 +14,7 @@ import meteordevelopment.meteorclient.utils.render.color.SettingColor;
 
 public final class ActiveModulesMeteorHud extends HudElement {
     public static final HudElementInfo<ActiveModulesMeteorHud> INFO = new HudElementInfo<>(
-        AuroraAddon.HUD_GROUP, "aurora-active-modules", "Active Modules",
+        AuroraAddon.HUD_GROUP, "aurora-active-modules", "OneClient x Meteor Active Modules",
         "Lists currently enabled Meteor modules.", ActiveModulesMeteorHud::new);
 
     private final Setting<Boolean> showInfo = settings.getDefaultGroup().add(new BoolSetting.Builder()
