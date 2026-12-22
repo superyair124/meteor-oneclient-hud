@@ -1,5 +1,6 @@
 package dev.aurorahud.modules;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +19,7 @@ final class PolyPlusCosmetics {
     private static final String PREFIX = "org.polyfrost.polyplus.client.";
     private PolyPlusCosmetics() {}
 
-    static CompletableFuture<String> swapRandomOwned() throws ReflectiveOperationException {
+    static CompletableFuture<String> swapRandomOwned(Set<Integer> skipped) throws ReflectiveOperationException {
         Class<?> catalogType = Class.forName(PREFIX + "cosmetics.CosmeticCatalog");
         Object catalog = catalogType.getField("INSTANCE").get(null);
         if (!(boolean) catalogType.getMethod("isOwnershipListed").invoke(catalog)) {
@@ -30,7 +31,7 @@ final class PolyPlusCosmetics {
         Method definition = catalogType.getMethod("getCosmeticDefinition", int.class);
         List<Integer> choices = new ArrayList<>();
         for (Object value : owned) {
-            if (!(value instanceof Integer id) || slots.containsValue(id)) continue;
+            if (!(value instanceof Integer id) || skipped.contains(id) || slots.containsValue(id)) continue;
             if (definition.invoke(catalog, id) != null) choices.add(id);
         }
         if (choices.isEmpty()) return CompletableFuture.completedFuture(null);
@@ -46,23 +47,35 @@ final class PolyPlusCosmetics {
         CompletableFuture<String> result = new CompletableFuture<>();
         Continuation<Object> continuation = new Continuation<>() {
             @Override public CoroutineContext getContext() { return EmptyCoroutineContext.INSTANCE; }
-            @Override public void resumeWith(Object value) { finish(value, name, result); }
+            @Override public void resumeWith(Object value) { finish(value, id, name, result); }
         };
-        Object returned = equip.invoke(null, service, id, null, 0L, continuation, 6, null);
-        if (returned != IntrinsicsKt.getCOROUTINE_SUSPENDED()) finish(returned, name, result);
+        try {
+            Object returned = equip.invoke(null, service, id, null, 0L, continuation, 6, null);
+            if (returned != IntrinsicsKt.getCOROUTINE_SUSPENDED()) finish(returned, id, name, result);
+        } catch (InvocationTargetException e) {
+            result.completeExceptionally(new SwapFailure(id, e.getCause()));
+        }
         return result;
     }
 
-    private static void finish(Object value, String name, CompletableFuture<String> result) {
+    private static void finish(Object value, int id, String name, CompletableFuture<String> result) {
         try {
             ResultKt.throwOnFailure(value);
-            if (value != Unit.INSTANCE) {
-                result.completeExceptionally(new IllegalStateException("PolyPlus rejected the change"));
-            } else {
-                result.complete(name);
-            }
+            if (value != Unit.INSTANCE) throw new IllegalStateException("Unexpected PolyPlus result");
+            result.complete(name);
         } catch (Exception e) {
-            result.completeExceptionally(e);
+            result.completeExceptionally(new SwapFailure(id, e));
+        }
+    }
+
+    static final class SwapFailure extends RuntimeException {
+        final int id;
+        SwapFailure(int id, Throwable cause) {
+            super(cause);
+            this.id = id;
+        }
+        String reason() {
+            return getCause() == null ? "unknown" : getCause().getClass().getSimpleName();
         }
     }
 }

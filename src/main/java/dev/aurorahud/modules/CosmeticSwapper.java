@@ -1,7 +1,10 @@
 package dev.aurorahud.modules;
 
 import dev.aurorahud.AuroraAddon;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.IntSetting;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -13,9 +16,11 @@ public final class CosmeticSwapper extends Module {
     private final Setting<Integer> interval = settings.getDefaultGroup().add(new IntSetting.Builder()
         .name("interval-ms").description("Time between cosmetic changes in milliseconds.")
         .defaultValue(10000).range(5000, 300000).sliderRange(5000, 60000).build());
+    private final Map<Integer, Long> skippedUntil = new HashMap<>();
     private long nextChange;
     private CompletableFuture<String> pending;
     private String lastName;
+    private int failures;
 
     public CosmeticSwapper() {
         super(AuroraAddon.ONECLIENT, "cosmetic-swapper", "Randomly equips one of your owned PolyPlus cosmetics.");
@@ -25,6 +30,8 @@ public final class CosmeticSwapper extends Module {
     public void onActivate() {
         nextChange = 0;
         lastName = null;
+        failures = 0;
+        skippedUntil.clear();
     }
 
     @EventHandler
@@ -34,27 +41,41 @@ public final class CosmeticSwapper extends Module {
             disable();
             return;
         }
+        long now = System.currentTimeMillis();
         if (pending != null) {
             if (!pending.isDone()) return;
             try {
                 String name = pending.join();
-                if (name != null) lastName = name;
-            } catch (RuntimeException e) {
-                warning("Cosmetic change failed or this PolyPlus version is unsupported. Swapper stopped.");
-                pending = null;
-                disable();
-                return;
+                if (name != null) {
+                    lastName = name;
+                    failures = 0;
+                }
+                nextChange = now + interval.get();
+            } catch (CompletionException e) {
+                Throwable cause = e.getCause();
+                if (cause instanceof PolyPlusCosmetics.SwapFailure failure) {
+                    skippedUntil.put(failure.id, now + 300_000);
+                    failures = Math.min(failures + 1, 3);
+                    long delay = Math.max(interval.get(), 30_000L << (failures - 1));
+                    nextChange = now + delay;
+                    warning("Cosmetic rejected (%s). Retrying after %d seconds.",
+                        failure.reason(), delay / 1000);
+                } else {
+                    warning("PolyPlus integration failed. Swapper stopped.");
+                    pending = null;
+                    disable();
+                    return;
+                }
             }
             pending = null;
-            nextChange = System.currentTimeMillis() + interval.get();
         }
-        long now = System.currentTimeMillis();
         if (now < nextChange) return;
         try {
-            pending = PolyPlusCosmetics.swapRandomOwned();
+            skippedUntil.values().removeIf(until -> until <= now);
+            pending = PolyPlusCosmetics.swapRandomOwned(skippedUntil.keySet());
             nextChange = now + interval.get();
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
-            warning("Could not read the PolyPlus wardrobe. Swapper stopped.");
+            warning("Could not read the PolyPlus wardrobe (%s). Swapper stopped.", e.getClass().getSimpleName());
             disable();
         }
     }
