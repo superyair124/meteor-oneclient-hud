@@ -34,7 +34,7 @@ public final class ActiveHudFilter extends Module {
     public WWidget getWidget(GuiTheme theme) {
         WVerticalList root = theme.verticalList();
         root.add(theme.label("Check modules to hide from Active Modules."));
-        var search = root.add(theme.textBox("", "Search modules...")).widget();
+        var search = root.add(theme.textBox("", "Search modules...")).minWidth(theme.scale(220)).expandX().widget();
         WVerticalList results = root.add(theme.verticalList()).widget();
         search.action = () -> { populate(results, theme, search.get()); results.invalidate(); };
         var refresh = root.add(theme.button("Refresh modules")).widget();
