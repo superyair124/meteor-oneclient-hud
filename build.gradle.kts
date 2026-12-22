@@ -3,8 +3,8 @@ plugins {
 }
 
 group = "dev.aurorahud"
-version = "1.1.1"
-base { archivesName = "aurora-hud" }
+version = "1.2.0"
+base { archivesName = "meteor-oneclient-hud" }
 
 repositories {
     mavenCentral()
@@ -46,3 +46,4 @@ tasks.processResources {
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
 }
+
