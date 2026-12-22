@@ -6,6 +6,8 @@ A Minecraft 26.3 Meteor addon for OneConfig HUDs and OneClient cosmetics.
 
 Install Java 25, Fabric, Meteor Client 26.3 and OneConfig with its dependencies. Place the addon JAR in your instance's mods folder.
 
+The Fabric mod ID is `oneclient-x-meteor`. Remove older versions of the addon before installing this release. Settings stored under the old ID may need to be set up again.
+
 In the OneConfig HUD editor, add **OneClient x Meteor Active Modules** from the HUD library. The list updates automatically and sorts alphabetically.
 
 ## OneClient Cosmetics
