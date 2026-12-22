@@ -1,26 +1,40 @@
 {
-    "schemaVersion":  1,
-    "id":  "oneclient-x-meteor",
-    "version":  "${version}",
-    "name":  "OneClient x Meteor",
-    "authors":  [
-                    "OneClient x Meteor contributors"
-                ],
-    "description":  "Displays enabled Meteor modules in the OneConfig HUD editor.",
-    "environment":  "client",
-    "entrypoints":  {
-                        "meteor":  [
-                                       "dev.aurorahud.AuroraAddon"
-                                   ]
-                    },
-    "custom":  {
-                   "meteor-client:color":  "87,135,255"
-               },
-    "depends":  {
-                    "java":  "\u003e=25",
-                    "minecraft":  "~26.3",
-                    "fabricloader":  "\u003e=0.19.5",
-                    "meteor-client":  "*"
-                },
-    "icon":  "icon.png"
+  "schemaVersion": 1,
+  "id": "oneclient-x-meteor",
+  "version": "${version}",
+  "name": "OneClient x Meteor",
+  "authors": [
+    "OneClient x Meteor contributors"
+  ],
+  "description": "OneClient lobby branding and Meteor HUD integration.",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "dev.aurorahud.AuroraAddon"
+    ]
+  },
+  "custom": {
+    "meteor-client:color": "87,135,255",
+    "polyplus:menu": [
+      {
+        "id": "oneclient-x-meteor:meteor",
+        "tooltip": "Meteor Modules",
+        "icon": "assets/oneclient-x-meteor/meteor-menu.svg",
+        "screen": "dev.aurorahud.lobby.MeteorMenuShortcut"
+      }
+    ]
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": "~26.3",
+    "fabricloader": ">=0.19.5",
+    "meteor-client": "*"
+  },
+  "icon": "icon.png",
+  "mixins": [
+    {
+      "config": "oneclient-x-meteor.mixins.json",
+      "environment": "client"
+    }
+  ]
 }

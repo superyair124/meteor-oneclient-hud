@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.aurorahud.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "LobbyWordmarkMixin",
+    "LobbyFooterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
