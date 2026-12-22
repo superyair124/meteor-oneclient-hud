@@ -22,7 +22,6 @@ public final class ActiveModules {
 
     public static String text(boolean showInfo) {
         List<String> lines = lines(showInfo);
-        return lines.isEmpty() ? "No active modules" : String.join("
-", lines);
+        return lines.isEmpty() ? "No active modules" : String.join("\n", lines);
     }
 }
