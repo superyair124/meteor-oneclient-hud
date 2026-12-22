@@ -20,7 +20,7 @@ public final class OneConfigBridge {
         public boolean showModuleInfo = false;
 
         public ActiveModulesHud() {
-            super("aurora_active_modules", "Meteor Active Modules", Hud.Category.getINFO(), "", "");
+            super("aurora_active_modules", "OneClient x Meteor Active Modules", Hud.Category.getINFO(), "", "");
         }
 
         @Override
