@@ -2,7 +2,6 @@ package dev.aurorahud.meteor;
 
 import dev.aurorahud.ActiveModules;
 import dev.aurorahud.AuroraAddon;
-import dev.aurorahud.modules.ThemeAccent;
 import java.util.List;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.ColorSetting;
@@ -36,10 +35,8 @@ public final class ActiveModulesMeteorHud extends HudElement {
         double height = renderer.textHeight(true);
         for (String line : lines) width = Math.max(width, renderer.textWidth(line, true));
         setSize(width, height * lines.size());
-        Integer accent = ThemeAccent.current();
-        Color textColor = accent == null ? color.get() : new Color((accent >> 16) & 255, (accent >> 8) & 255, accent & 255, (accent >>> 24) & 255);
         for (int i = 0; i < lines.size(); i++) {
-            renderer.text(lines.get(i), x, y + i * height, textColor, true);
+            renderer.text(lines.get(i), x, y + i * height, color.get(), true);
         }
     }
 }
