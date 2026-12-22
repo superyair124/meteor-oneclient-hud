@@ -22,5 +22,8 @@
                     "fabricloader":  "\u003e=0.19.5",
                     "meteor-client":  "*"
                 },
-    "icon":  "icon.png"
+    "icon":  "icon.png",
+    "mixins":  [
+                   "meteor-oneclient-hud.mixins.json"
+               ]
 }

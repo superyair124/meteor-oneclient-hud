@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.aurorahud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GuiThemeNameAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}
