@@ -24,6 +24,7 @@ These modules work without PolyPlus.
 
 - **Active HUD Filter** hides selected Meteor modules from the addon's Active Modules HUD while enabled. Search and select modules in its settings.
 - **Module Activity** records observed module toggles while enabled. Open its settings and refresh the history to review changes. The history is kept in memory and clears when enabled again.
+- **OneClient Theme Sync** uses the current OneConfig accent for this addon's Active Modules HUD text. Toggle it off to return to the HUD's normal color. It requires OneConfig and does not change other mods' interfaces.
 
 ## Build
 
