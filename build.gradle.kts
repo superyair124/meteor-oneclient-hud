@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.aurorahud"
-version = "1.4.0"
+version = "1.4.1"
 base { archivesName = "meteor-oneclient-hud" }
 
 repositories {
@@ -46,4 +46,5 @@ tasks.processResources {
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
 }
+
 
