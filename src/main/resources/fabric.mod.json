@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "aurora-hud",
+  "version": "${version}",
+  "name": "Aurora HUD",
+  "authors": ["Aurora contributors"],
+  "description": "Displays enabled Meteor modules in the OneConfig HUD editor.",
+  "environment": "client",
+  "entrypoints": { "meteor": ["dev.aurorahud.AuroraAddon"] },
+  "custom": { "meteor-client:color": "87,190,235", "modmenu": { "parent": { "id": "meteor-client" } } },
+  "depends": { "java": ">=25", "minecraft": "~26.3", "fabricloader": ">=0.19.5", "meteor-client": "*" }
+}
