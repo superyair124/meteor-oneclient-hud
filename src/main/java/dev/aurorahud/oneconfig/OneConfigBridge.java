@@ -12,7 +12,7 @@ public final class OneConfigBridge {
     private OneConfigBridge() {}
 
     public static void register() {
-        HudManager.register(new ActiveModulesHud(), "aurora-hud", "assets/aurora-hud/hud-icon.png");
+        HudManager.register(new ActiveModulesHud(), "oneclient-x-meteor", "assets/oneclient-x-meteor/hud-icon.png");
     }
 
     public static final class ActiveModulesHud extends TextHud {
