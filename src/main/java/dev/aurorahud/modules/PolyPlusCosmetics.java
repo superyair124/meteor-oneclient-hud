@@ -60,8 +60,13 @@ final class PolyPlusCosmetics {
 
     private static void finish(Object value, int id, String name, CompletableFuture<String> result) {
         try {
+            if (value != null && value.getClass().getName().equals("kotlin.Result")) {
+                value = value.getClass().getMethod("unbox-impl").invoke(value);
+            }
             ResultKt.throwOnFailure(value);
-            if (value != Unit.INSTANCE) throw new IllegalStateException("Unexpected PolyPlus result");
+            if (value != Unit.INSTANCE) {
+                throw new UnexpectedResult(value == null ? "null" : value.getClass().getSimpleName());
+            }
             result.complete(name);
         } catch (Exception e) {
             result.completeExceptionally(new SwapFailure(id, e));
@@ -75,7 +80,19 @@ final class PolyPlusCosmetics {
             this.id = id;
         }
         String reason() {
-            return getCause() == null ? "unknown" : getCause().getClass().getSimpleName();
+            Throwable cause = getCause();
+            if (cause == null) return "unknown";
+            if (cause instanceof UnexpectedResult) return cause.getMessage();
+            return switch (cause.getClass().getSimpleName()) {
+                case "SkinModelUnknown" -> "skin model unavailable";
+                case "EquipmentRefreshTimedOut" -> "equipment sync timed out";
+                case "ColorSaveException" -> "cosmetic colors still saving";
+                default -> cause.getClass().getSimpleName();
+            };
         }
+    }
+
+    private static final class UnexpectedResult extends IllegalStateException {
+        UnexpectedResult(String type) { super("unexpected result: " + type); }
     }
 }
