@@ -42,10 +42,8 @@ public final class CosmeticSwapper extends Module {
 
     @EventHandler
     private void onTick(TickEvent.Post event) {
-        if (meteordevelopment.meteorclient.systems.modules.Modules.get().isActive(CosmeticPreview.class)
-            || meteordevelopment.meteorclient.systems.modules.Modules.get().isActive(OutfitPresets.class)
-            || meteordevelopment.meteorclient.systems.modules.Modules.get().get(OutfitPresets.class).isSyncPending()) {
-            warning("Disable local preview and presets before syncing outfits.");
+        if (meteordevelopment.meteorclient.systems.modules.Modules.get().isActive(CosmeticPreview.class)) {
+            warning("Disable local preview before syncing outfits.");
             disable();
             return;
         }
@@ -109,13 +107,6 @@ public final class CosmeticSwapper extends Module {
             populateWardrobe(root, theme);
             root.invalidate();
         };
-        if (meteordevelopment.meteorclient.systems.modules.Modules.get().isActive(CosmeticPreview.class)
-            || meteordevelopment.meteorclient.systems.modules.Modules.get().isActive(OutfitPresets.class)
-            || meteordevelopment.meteorclient.systems.modules.Modules.get().get(OutfitPresets.class).isSyncPending()) {
-            warning("Disable local preview and presets before syncing outfits.");
-            disable();
-            return;
-        }
         if (!FabricLoader.getInstance().isModLoaded("polyplus")) {
             root.add(theme.label("PolyPlus is required."));
             return;

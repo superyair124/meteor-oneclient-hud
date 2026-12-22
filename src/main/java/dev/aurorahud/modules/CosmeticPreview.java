@@ -33,9 +33,8 @@ public final class CosmeticPreview extends Module {
             return;
         }
         CosmeticSwapper swapper = Modules.get().get(CosmeticSwapper.class);
-        if (swapper.isActive() || swapper.isSyncPending() || Modules.get().isActive(OutfitPresets.class)
-            || Modules.get().get(OutfitPresets.class).isSyncPending()) {
-            warning("Disable the online swapper and presets before previewing.");
+        if (swapper.isActive() || swapper.isSyncPending()) {
+            warning("Disable the online swapper before previewing.");
             disable();
             return;
         }
