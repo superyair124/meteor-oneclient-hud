@@ -9,7 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public final class AuroraAddon extends MeteorAddon {
-    public static final HudGroup HUD_GROUP = new HudGroup("Aurora");
+    public static final HudGroup HUD_GROUP = new HudGroup("Meteor OneClient HUD");
     private static final Logger LOG = LoggerFactory.getLogger("Aurora HUD");
 
     @Override
