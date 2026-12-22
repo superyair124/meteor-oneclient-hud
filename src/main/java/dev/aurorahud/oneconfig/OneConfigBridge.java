@@ -1,6 +1,8 @@
 package dev.aurorahud.oneconfig;
 
 import dev.aurorahud.ActiveModules;
+import dev.aurorahud.modules.ThemeAccent;
+import org.polyfrost.compose.render.PolyColor;
 import java.util.List;
 import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 import org.polyfrost.oneconfig.api.hud.v1.Hud;
@@ -30,7 +32,8 @@ public final class OneConfigBridge {
 
         @Override
         protected List<TextRun> getTextRuns() {
-            return List.of(new TextRun(getText(), null, false, false, false));
+            Integer accent = ThemeAccent.current();
+            return List.of(new TextRun(getText(), accent == null ? null : new PolyColor(accent), false, false, false));
         }
 
         @Override
