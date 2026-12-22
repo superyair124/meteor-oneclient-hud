@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "dev.aurorahud"
-version = "1.6.0"
+version = "1.7.0"
 base { archivesName = "meteor-oneclient-hud" }
 
 repositories {
