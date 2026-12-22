@@ -3,9 +3,9 @@ package dev.aurorahud;
 import dev.aurorahud.meteor.ActiveModulesMeteorHud;
 import dev.aurorahud.modules.CosmeticSwapper;
 import dev.aurorahud.modules.CosmeticPreview;
-import dev.aurorahud.modules.OutfitPresets;
-import dev.aurorahud.modules.CosmeticCarousel;
-import dev.aurorahud.modules.CosmeticFavorites;
+import dev.aurorahud.modules.Coordinates;
+import dev.aurorahud.modules.Compass;
+import dev.aurorahud.modules.FpsMonitor;
 import dev.aurorahud.modules.SessionTimer;
 import dev.aurorahud.modules.TravelMeter;
 import dev.aurorahud.modules.SessionClock;
@@ -34,12 +34,12 @@ public final class AuroraAddon extends MeteorAddon {
     public void onInitialize() {
         Modules.get().add(new CosmeticSwapper());
         Modules.get().add(new CosmeticPreview());
-        Modules.get().add(new OutfitPresets());
-        Modules.get().add(new CosmeticCarousel());
-        Modules.get().add(new CosmeticFavorites());
         Modules.get().add(new SessionTimer());
         Modules.get().add(new TravelMeter());
         Modules.get().add(new SessionClock());
+        Modules.get().add(new Coordinates());
+        Modules.get().add(new Compass());
+        Modules.get().add(new FpsMonitor());
         if (FabricLoader.getInstance().isModLoaded("oneconfig")) {
             try {
                 dev.aurorahud.oneconfig.OneConfigBridge.register();
@@ -49,7 +49,6 @@ public final class AuroraAddon extends MeteorAddon {
             }
         }
         Hud.get().register(ActiveModulesMeteorHud.INFO);
-        Hud.get().register(dev.aurorahud.meteor.UtilitiesMeteorHud.INFO);
     }
 
     @Override
