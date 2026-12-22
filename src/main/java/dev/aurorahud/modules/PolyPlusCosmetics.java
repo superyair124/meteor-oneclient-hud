@@ -2,10 +2,7 @@ package dev.aurorahud.modules;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 import kotlin.ResultKt;
@@ -19,80 +16,97 @@ final class PolyPlusCosmetics {
     private static final String PREFIX = "org.polyfrost.polyplus.client.";
     private PolyPlusCosmetics() {}
 
-    static CompletableFuture<String> swapRandomOwned(Set<Integer> skipped) throws ReflectiveOperationException {
-        Class<?> catalogType = Class.forName(PREFIX + "cosmetics.CosmeticCatalog");
-        Object catalog = catalogType.getField("INSTANCE").get(null);
-        if (!(boolean) catalogType.getMethod("isOwnershipListed").invoke(catalog)) {
-            return CompletableFuture.completedFuture(null);
+    record Item(int id, String name, Object slot) {}
+
+    private static Object catalog() throws ReflectiveOperationException {
+        return Class.forName(PREFIX + "cosmetics.CosmeticCatalog").getField("INSTANCE").get(null);
+    }
+
+    static List<Item> owned() throws ReflectiveOperationException {
+        Object catalog = catalog();
+        Class<?> type = catalog.getClass();
+        if (!(boolean) type.getMethod("isOwnershipListed").invoke(catalog)) return List.of();
+        Set<?> ids = (Set<?>) type.getMethod("ownedCosmeticIds").invoke(catalog);
+        Method definition = type.getMethod("getCosmeticDefinition", int.class);
+        List<Item> items = new ArrayList<>();
+        for (Object value : ids) {
+            if (!(value instanceof Integer id)) continue;
+            Object item = definition.invoke(catalog, id);
+            if (item == null) continue;
+            Object slot = item.getClass().getMethod("preferredSlot").invoke(item);
+            if (slot == null || slot.toString().equals("Unknown")) continue;
+            String name = (String) item.getClass().getMethod("getName").invoke(item);
+            items.add(new Item(id, name == null ? "Cosmetic " + id : name, slot));
         }
-        Set<?> owned = (Set<?>) catalogType.getMethod("ownedCosmeticIds").invoke(catalog);
-        Object equipped = catalogType.getMethod("localEquipped").invoke(catalog);
-        Map<?, ?> slots = (Map<?, ?>) equipped.getClass().getMethod("getEquipped").invoke(equipped);
-        Method definition = catalogType.getMethod("getCosmeticDefinition", int.class);
-        List<Integer> choices = new ArrayList<>();
-        for (Object value : owned) {
-            if (!(value instanceof Integer id) || skipped.contains(id) || slots.containsValue(id)) continue;
-            if (definition.invoke(catalog, id) != null) choices.add(id);
+        items.sort(Comparator.comparing(Item::name, String.CASE_INSENSITIVE_ORDER).thenComparingInt(Item::id));
+        return items;
+    }
+
+    static CompletableFuture<String> swapOutfit(Set<Integer> excluded) throws ReflectiveOperationException {
+        Object catalog = catalog();
+        Object equipped = catalog.getClass().getMethod("localEquipped").invoke(catalog);
+        Map<?, ?> current = (Map<?, ?>) equipped.getClass().getMethod("getEquipped").invoke(equipped);
+        Map<Object, List<Item>> groups = new LinkedHashMap<>();
+        for (Item item : owned()) {
+            if (!excluded.contains(item.id())) groups.computeIfAbsent(item.slot(), key -> new ArrayList<>()).add(item);
         }
-        if (choices.isEmpty()) return CompletableFuture.completedFuture(null);
-        int id = choices.get(ThreadLocalRandom.current().nextInt(choices.size()));
-        Object item = definition.invoke(catalog, id);
-        String name = (String) item.getClass().getMethod("getName").invoke(item);
+
+        List<Integer> changes = new ArrayList<>();
+        for (var group : groups.entrySet()) {
+            Integer wearing = (Integer) current.get(group.getKey());
+            List<Item> alternatives = group.getValue().stream()
+                .filter(item -> !Objects.equals(item.id(), wearing)).toList();
+            if (!alternatives.isEmpty()) {
+                changes.add(alternatives.get(ThreadLocalRandom.current().nextInt(alternatives.size())).id());
+            }
+        }
+        List<Object> clear = new ArrayList<>();
+        for (var entry : current.entrySet()) {
+            if (entry.getValue() instanceof Integer id && excluded.contains(id) && !groups.containsKey(entry.getKey())) {
+                clear.add(entry.getKey());
+            }
+        }
+        if (changes.isEmpty() && clear.isEmpty()) return CompletableFuture.completedFuture(null);
 
         Class<?> serviceType = Class.forName(PREFIX + "cosmetics.CosmeticService");
-        Class<?> slotType = Class.forName(PREFIX + "network.http.responses.BodySlot");
         Object service = serviceType.getField("INSTANCE").get(null);
-        Method equip = serviceType.getMethod("equip-BWLJW6A$default", serviceType, int.class,
-            slotType, long.class, Continuation.class, int.class, Object.class);
+        Method equip = serviceType.getMethod("equipPieces-BWLJW6A$default", serviceType, List.class,
+            Collection.class, long.class, Continuation.class, int.class, Object.class);
         CompletableFuture<String> result = new CompletableFuture<>();
+        String summary = changes.size() + " changed, " + clear.size() + " removed";
         Continuation<Object> continuation = new Continuation<>() {
             @Override public CoroutineContext getContext() { return EmptyCoroutineContext.INSTANCE; }
-            @Override public void resumeWith(Object value) { finish(value, id, name, result); }
+            @Override public void resumeWith(Object value) { finish(value, summary, result); }
         };
         try {
-            Object returned = equip.invoke(null, service, id, null, 0L, continuation, 6, null);
-            if (returned != IntrinsicsKt.getCOROUTINE_SUSPENDED()) finish(returned, id, name, result);
+            Object returned = equip.invoke(null, service, changes, clear, 0L, continuation, 4, null);
+            if (returned != IntrinsicsKt.getCOROUTINE_SUSPENDED()) finish(returned, summary, result);
         } catch (InvocationTargetException e) {
-            result.completeExceptionally(new SwapFailure(id, e.getCause()));
+            result.completeExceptionally(e.getCause());
         }
         return result;
     }
 
-    private static void finish(Object value, int id, String name, CompletableFuture<String> result) {
+    private static void finish(Object value, String summary, CompletableFuture<String> result) {
         try {
             if (value != null && value.getClass().getName().equals("kotlin.Result")) {
                 value = value.getClass().getMethod("unbox-impl").invoke(value);
             }
             ResultKt.throwOnFailure(value);
-            if (value != Unit.INSTANCE) {
-                throw new UnexpectedResult(value == null ? "null" : value.getClass().getSimpleName());
-            }
-            result.complete(name);
+            if (value != Unit.INSTANCE) throw new IllegalStateException("Unexpected PolyPlus result");
+            result.complete(summary);
         } catch (Exception e) {
-            result.completeExceptionally(new SwapFailure(id, e));
+            result.completeExceptionally(e);
         }
     }
 
-    static final class SwapFailure extends RuntimeException {
-        final int id;
-        SwapFailure(int id, Throwable cause) {
-            super(cause);
-            this.id = id;
-        }
-        String reason() {
-            Throwable cause = getCause();
-            if (cause == null) return "unknown";
-            if (cause instanceof UnexpectedResult) return cause.getMessage();
-            return switch (cause.getClass().getSimpleName()) {
-                case "SkinModelUnknown" -> "skin model unavailable";
-                case "EquipmentRefreshTimedOut" -> "equipment sync timed out";
-                case "ColorSaveException" -> "cosmetic colors still saving";
-                default -> cause.getClass().getSimpleName();
-            };
-        }
-    }
-
-    private static final class UnexpectedResult extends IllegalStateException {
-        UnexpectedResult(String type) { super("unexpected result: " + type); }
+    static String reason(Throwable cause) {
+        if (cause == null) return "unknown";
+        return switch (cause.getClass().getSimpleName()) {
+            case "SkinModelUnknown" -> "skin model unavailable";
+            case "EquipmentRefreshTimedOut" -> "equipment sync timed out";
+            case "ColorSaveException" -> "cosmetic colors still saving";
+            default -> cause.getClass().getSimpleName();
+        };
     }
 }
