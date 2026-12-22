@@ -30,7 +30,7 @@ public final class CosmeticSwapper extends Module {
     private int failures;
 
     public CosmeticSwapper() {
-        super(AuroraAddon.ONECLIENT, "cosmetic-swapper", "Randomizes your owned PolyPlus outfit.");
+        super(AuroraAddon.CATEGORY, "cosmetic-swapper", "Randomizes your owned PolyPlus outfit.");
     }
 
     @Override

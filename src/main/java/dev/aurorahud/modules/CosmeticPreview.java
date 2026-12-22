@@ -17,7 +17,7 @@ public final class CosmeticPreview extends Module {
     private long nextChange;
 
     public CosmeticPreview() {
-        super(AuroraAddon.ONECLIENT, "cosmetic-preview", "Cycles owned cosmetics locally without saving them online.");
+        super(AuroraAddon.CATEGORY, "cosmetic-preview", "Cycles owned cosmetics locally without saving them online.");
     }
 
     @Override

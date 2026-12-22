@@ -25,7 +25,7 @@ public final class ModuleActivity extends Module {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     public ModuleActivity() {
-        super(AuroraAddon.INTEGRATION, "module-activity", "Records Meteor module changes for review in settings.");
+        super(AuroraAddon.CATEGORY, "module-activity", "Records Meteor module changes for review in settings.");
     }
 
     private Set<String> activeNames() {
