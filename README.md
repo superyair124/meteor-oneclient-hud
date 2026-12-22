@@ -13,3 +13,7 @@ The list updates automatically and sorts alphabetically. Enable **Show module in
 Run `gradlew.bat build` on Windows or `./gradlew build` on macOS/Linux with JDK 25. The JAR appears in `build/libs`.
 
 Tested in OneClient 26.3.
+
+## Contributors
+
+- Codex — AI-assisted development and build verification.
