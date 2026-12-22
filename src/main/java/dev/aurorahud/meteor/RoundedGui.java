@@ -3,42 +3,43 @@ package dev.aurorahud.meteor;
 import meteordevelopment.meteorclient.gui.renderer.GuiRenderer;
 import meteordevelopment.meteorclient.utils.render.color.Color;
 
-public final class RoundedGui {
-    private static final ThreadLocal<Boolean> DRAWING = ThreadLocal.withInitial(() -> false);
-
+final class RoundedGui {
     private RoundedGui() {}
 
-    public static boolean draw(GuiRenderer renderer, double x, double y, double w, double h,
-                               Color a, Color b, Color c, Color d) {
-        if (DRAWING.get() || !(renderer.theme instanceof OneClientGuiTheme theme)
-            || w < 8 || h < 8 || a.getPacked() != b.getPacked()
-            || a.getPacked() != c.getPacked() || a.getPacked() != d.getPacked()) return false;
-        double r = Math.min(theme.cornerRadius(), Math.min(w, h) / 2);
-        if (r < 1) return false;
-        DRAWING.set(true);
-        try {
-            if (w > 2 * r) renderer.quad(x + r, y, w - 2 * r, h, a);
-            if (h > 2 * r) {
-                renderer.quad(x, y + r, r, h - 2 * r, a);
-                renderer.quad(x + w - r, y + r, r, h - 2 * r, a);
-            }
-            corner(renderer, x + r, y + r, r, Math.PI, 1.5 * Math.PI, a);
-            corner(renderer, x + w - r, y + r, r, 1.5 * Math.PI, 2 * Math.PI, a);
-            corner(renderer, x + w - r, y + h - r, r, 0, 0.5 * Math.PI, a);
-            corner(renderer, x + r, y + h - r, r, 0.5 * Math.PI, Math.PI, a);
-        } finally {
-            DRAWING.set(false);
+    static void panel(GuiRenderer r, double x, double y, double w, double h,
+                      double radius, boolean top, boolean bottom, Color color) {
+        if (w <= 0 || h <= 0) return;
+        double t = top ? Math.min(radius, Math.min(w / 2, h / 2)) : 0;
+        double b = bottom ? Math.min(radius, Math.min(w / 2, h / 2)) : 0;
+        double inset = Math.max(t, b);
+        if (inset == 0) {
+            r.quad(x, y, w, h, color);
+            return;
         }
-        return true;
+        r.quad(x + inset, y, w - 2 * inset, h, color);
+        if (h > t + b) {
+            r.quad(x, y + t, inset, h - t - b, color);
+            r.quad(x + w - inset, y + t, inset, h - t - b, color);
+        }
+        if (t == 0) {
+            // The side strips already cover the top edge.
+        } else {
+            corner(r, x + t, y + t, t, Math.PI, 1.5 * Math.PI, color);
+            corner(r, x + w - t, y + t, t, 1.5 * Math.PI, 2 * Math.PI, color);
+        }
+        if (b > 0) {
+            corner(r, x + w - b, y + h - b, b, 0, 0.5 * Math.PI, color);
+            corner(r, x + b, y + h - b, b, 0.5 * Math.PI, Math.PI, color);
+        }
     }
 
-    private static void corner(GuiRenderer renderer, double x, double y, double r,
+    private static void corner(GuiRenderer r, double x, double y, double radius,
                                double start, double end, Color color) {
-        for (int i = 0; i < 6; i++) {
-            double a = start + (end - start) * i / 6;
-            double b = start + (end - start) * (i + 1) / 6;
-            renderer.triangle(x, y, x + Math.cos(a) * r, y + Math.sin(a) * r,
-                x + Math.cos(b) * r, y + Math.sin(b) * r, color);
+        for (int i = 0; i < 8; i++) {
+            double a = start + (end - start) * i / 8;
+            double b = start + (end - start) * (i + 1) / 8;
+            r.triangle(x, y, x + Math.cos(a) * radius, y + Math.sin(a) * radius,
+                x + Math.cos(b) * radius, y + Math.sin(b) * radius, color);
         }
     }
 }

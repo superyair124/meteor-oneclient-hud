@@ -1,6 +1,8 @@
 package dev.aurorahud.meteor;
 
 import dev.aurorahud.mixin.GuiThemeNameAccessor;
+import meteordevelopment.meteorclient.gui.widgets.WWidget;
+import meteordevelopment.meteorclient.gui.widgets.containers.WWindow;
 import meteordevelopment.meteorclient.gui.themes.meteor.MeteorGuiTheme;
 import meteordevelopment.meteorclient.settings.ColorSetting;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -44,6 +46,19 @@ public final class OneClientGuiTheme extends MeteorGuiTheme {
         } catch (LinkageError | RuntimeException ignored) {
             // Keep the fallback palette when OneConfig is unavailable.
         }
+    }
+
+    @Override
+    public WWindow window(WWidget icon, String title) {
+        return new OneClientWindow(icon, title);
+    }
+
+    SettingColor panelColor() {
+        return fromArgb(background);
+    }
+
+    SettingColor headerColor() {
+        return fromArgb(mix(background, accent, 0.30f));
     }
 
     public double cornerRadius() {
@@ -94,3 +109,4 @@ public final class OneClientGuiTheme extends MeteorGuiTheme {
         return out;
     }
 }
+
