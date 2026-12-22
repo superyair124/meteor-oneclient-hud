@@ -2,9 +2,9 @@
     "schemaVersion":  1,
     "id":  "aurora-hud",
     "version":  "${version}",
-    "name":  "Meteor OneClient HUD",
+    "name":  "OneClient x Meteor",
     "authors":  [
-                    "Aurora contributors"
+                    "OneClient x Meteor contributors"
                 ],
     "description":  "Displays enabled Meteor modules in the OneConfig HUD editor.",
     "environment":  "client",
