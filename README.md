@@ -19,6 +19,16 @@ Open the **OneClient Cosmetics** category in Meteor. PolyPlus 2.6.2 and a loaded
 - **Cosmetic Favorites** lets you check favorite items in its settings. When enabled, the swapper, preview and carousel only select favorites. The swapper's exclusions still apply.
 
 Run only one outfit-changing module at a time. Disable the swapper, preview and carousel before applying or capturing a preset. Online updates can take time to confirm and retry with a cooldown after errors.
+## OneClient Utilities
+
+These modules work without PolyPlus.
+
+- **Session Timer** tracks time in a world while enabled. Toggle off and on to reset.
+- **Travel Meter** measures distance traveled while enabled. Large position jumps over 10 blocks are skipped.
+- **Session Clock** displays local time with a 12-hour or 24-hour setting.
+
+Add **OneClient Utilities** in the OneConfig HUD editor to display enabled readouts. Without OneConfig, the same HUD is available in Meteor.
+
 ## Build
 
 Run `gradlew.bat build` on Windows or `./gradlew build` on macOS/Linux with JDK 25. The JAR appears in `build/libs`.
