@@ -24,7 +24,10 @@ These modules work without PolyPlus.
 
 - **Active HUD Filter** hides selected Meteor modules from the addon's Active Modules HUD while enabled. Search and select modules in its settings.
 - **Module Activity** records observed module toggles while enabled. Open its settings and refresh the history to review changes. The history is kept in memory and clears when enabled again.
-- **OneClient Theme Sync** applies the current OneConfig accent to Meteor's GUI accent, checkbox, slider and text-highlight colors. Toggle it off to restore the previous colors. It requires OneConfig and Meteor's default GUI theme.
+
+## PolyPlus lobby branding
+
+With PolyPlus 2.7.12 for Minecraft 26.3, the lobby wordmark uses the OneClient x Meteor name and comet logo. The footer includes the addon name, and the lobby menu includes a Meteor Modules shortcut. Other PolyPlus versions may use different UI internals. Without PolyPlus, the addon continues to work normally.
 
 ## Build
 
