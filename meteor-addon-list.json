@@ -1,21 +1,14 @@
 {
-  "description": "A short description of your addon.",
+  "description": "Meteor for OneClient",
   "tags": [
-    "PvP",
     "Utility",
-    "Theme",
     "Render",
-    "Movement",
-    "Building",
-    "World",
-    "Misc",
     "QoL",
-    "Exploit",
     "Fun",
     "Automation"
   ],
-  "supported_versions": ["1.21.7", "1.21.8"],
-  "icon": "https://example.com/icon.png",
-  "discord": "https://discord.gg/yourserver",
-  "homepage": "https://example.com"
+  "supported_versions": ["26.3"],
+  "icon": "https://github.com/superyair124/oneclient-x-meteor/blob/main/src/main/resources/icon.png",
+  "discord": "https://discord.gg/xQ3BDARDh",
+  "homepage": ""
 }
